@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeLa</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1px 40px;
+            background-color: #1a1a2e;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #e94560;
+            font-family: 'Segoe UI', sans-serif;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            color: #1dbf73;
+        }
+
+        .logo svg {
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover svg {
+            transform: scale(1.05); 
+        }
+
+        .logo span { color: #fff; }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ccc;
+            font-size: 15px;
+            font-family: 'Segoe UI', sans-serif;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: #e94560; }
+
+        .nav-btns { display: flex; gap: 12px; }
+
+        .btn-login {
+            padding: 8px 20px;
+            border: 2px solid #1dbf73;
+            background: transparent;
+            color: #1dbf73;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .btn-login:hover { background: #1dbf73; color: #fff; }
+
+        .btn-signup {
+            padding: 8px 20px;
+            background: #1dbf73;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .btn-signup:hover { background: #17a864; }
+
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 90vh;
+            overflow: hidden;
+        }
+
+        .hero video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+            padding: 40px 60px;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            max-width: 55%;
+        }
+
+        .hero-overlay h1 {
+            font-size: 46px;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .hero-overlay h1 span { color: #1dbf73; }
+
+        .hero-overlay p {
+            font-size: 17px;
+            color: #ddd;
+            font-family: 'Segoe UI', sans-serif;
+            margin-bottom: 24px;
+        }
+
+        .hero-right {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            min-width: 280px;
+        }
+
+        .profile-card {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(8px);
+            border-radius: 14px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .profile-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #1dbf73;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .profile-info .name { font-size: 15px; font-weight: 600; }
+        .profile-info .role { font-size: 12px; color: #aaa; }
+        .profile-info .earn { font-size: 13px; color: #1dbf73; font-weight: 600; margin-top: 3px; }
+
+        .stats-box {
+            background: rgba(29,191,115,0.15);
+            backdrop-filter: blur(8px);
+            border-radius: 14px;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .stat-item { text-align: center; color: #fff; }
+        .stat-item .num { font-size: 20px; font-weight: 700; color: #1dbf73; }
+        .stat-item .label { font-size: 11px; color: #ccc; margin-top: 3px; }
+
+        .hero-top-btns {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .hero-btn {
+            padding: 12px 28px;
+            border: 2px solid #fff;
+            background: transparent;
+            color: #fff;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 15px;
+            font-family: 'Segoe UI', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .hero-btn:hover { background: #1dbf73; border-color: #1dbf73; }
+
+        .hero-search {
+            display: flex;
+            gap: 0;
+            width: 100%;
+            max-width: 550px;
+        }
+
+        .hero-search input {
+            flex: 1;
+            padding: 14px 20px;
+            font-size: 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            outline: none;
+        }
+
+        .hero-search button {
+            padding: 14px 24px;
+            background: #1dbf73;
+            color: #fff;
+            border: none;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background 0.3s;
+        }
+
+        .hero-search button:hover { background: #17a864; }
+
+        .work-para {
+            color: #fff;
+            font-size: 17px;
+            font-family: 'Segoe UI', sans-serif;
+            line-height: 1.8;
+            background: rgba(255,255,255,0.1);
+            padding: 20px 30px;
+            border-radius: 12px;
+            backdrop-filter: blur(6px);
+            margin-top: 10px;
+        }
+
+        .stats-section {
+            background: #1a1a2e;
+            padding: 60px 40px;
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .counter-card {
+            text-align: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .counter-card .counter-num {
+            font-size: 48px;
+            font-weight: 700;
+            color: #1dbf73;
+        }
+
+        .counter-card .counter-label {
+            font-size: 16px;
+            color: #ccc;
+            margin-top: 8px;
+        }
+
+        .categories-section {
+            background: #16213e;
+            padding: 60px 40px;
+            text-align: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .categories-section h2 {
+            font-size: 36px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .categories-section h2 span { color: #1dbf73; }
+
+        .categories-section > p {
+            color: #aaa;
+            font-size: 15px;
+            margin-bottom: 40px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            background: #1a1a2e;
+            border-radius: 16px;
+            padding: 30px 20px;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .category-card:hover { transform: translateY(-6px); background: #1dbf73; }
+        .category-card:hover .cat-icon { background: rgba(255,255,255,0.2); }
+        .category-card:hover .cat-name, .category-card:hover .cat-count { color: #fff; }
+
+        .cat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(29,191,115,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin: 0 auto 16px;
+            transition: background 0.3s;
+        }
+
+        .cat-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .cat-count { font-size: 13px; color: #1dbf73; }
+
+        .featured-section {
+            background: #1a1a2e;
+            padding: 60px 40px;
+            text-align: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .featured-section h2 {
+            font-size: 36px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .featured-section h2 span { color: #1dbf73; }
+
+        .featured-section > p {
+            color: #aaa;
+            font-size: 15px;
+            margin-bottom: 40px;
+        }
+
+        .freelancers-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .freelancer-card {
+            background: #16213e;
+            border-radius: 16px;
+            padding: 24px 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .freelancer-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px rgba(29,191,115,0.2);
+        }
+
+        .freelancer-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: #fff;
+            border: 3px solid #1dbf73;
+        }
+
+        .freelancer-name {
+            font-size: 17px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .freelancer-skills {
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 10px;
+        }
+
+        .freelancer-rating {
+            font-size: 14px;
+            color: #f5a623;
+            margin-bottom: 10px;
+        }
+
+        .freelancer-rate {
+            display: inline-block;
+            background: rgba(29,191,115,0.15);
+            color: #1dbf73;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 20px;
+        }
+
+        .how-section {
+            background: #16213e;
+            padding: 60px 40px;
+            text-align: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .how-section h2 { font-size: 36px; color: #fff; margin-bottom: 10px; }
+        .how-section h2 span { color: #1dbf73; }
+        .how-section > p { color: #aaa; font-size: 15px; margin-bottom: 50px; }
+
+        .how-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .how-tab {
+            padding: 10px 30px;
+            border: 2px solid #1dbf73;
+            background: transparent;
+            color: #1dbf73;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            font-family: 'Segoe UI', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .how-tab.active, .how-tab:hover { background: #1dbf73; color: #fff; }
+
+        .how-steps {
+            display: none;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .how-steps.active { display: grid; }
+
+        .step-card {
+            background: #1a1a2e;
+            border-radius: 16px;
+            padding: 30px 20px;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: transform 0.3s;
+        }
+
+        .step-card:hover { transform: translateY(-6px); }
+
+        .step-num {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #1dbf73;
+            color: #fff;
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .step-icon { font-size: 30px; margin-bottom: 12px; }
+        .step-title { font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+        .step-desc { font-size: 13px; color: #aaa; line-height: 1.6; }
+
+        .jobs-section {
+            background: #16213e;
+            padding: 60px 40px;
+            text-align: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .jobs-section h2 { font-size: 36px; color: #fff; margin-bottom: 10px; }
+        .jobs-section h2 span { color: #1dbf73; }
+        .jobs-section > p { color: #aaa; font-size: 15px; margin-bottom: 40px; }
+
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .job-card {
+            background: #1a1a2e;
+            border-radius: 16px;
+            padding: 24px 22px;
+            text-align: left;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .job-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px rgba(29,191,115,0.2);
+        }
+
+        .job-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .job-budget {
+            font-size: 15px;
+            color: #1dbf73;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .job-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .job-skill-tag {
+            background: rgba(29,191,115,0.12);
+            color: #1dbf73;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .job-client-rating {
+            font-size: 13px;
+            color: #f5a623;
+            margin-bottom: 16px;
+        }
+
+        .job-apply-btn {
+            width: 100%;
+            padding: 10px;
+            background: #1dbf73;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .job-apply-btn:hover { background: #17a864; }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1a1a2e;
+            border: 1px solid #e94560;
+            color: #fff;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 30px rgba(233,69,96,0.3);
+            z-index: 9999;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast-icon { font-size: 20px; }
+        .toast-msg { font-weight: 600; }
+        .toast-sub { font-size: 12px; color: #aaa; margin-top: 2px; }
+
+        .companies-section {
+            background: #1a1a2e;
+            padding: 60px 40px;
+            text-align: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .companies-section h2 {
+            font-size: 36px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .companies-section h2 span { color: #1dbf73; }
+
+        .companies-section > p {
+            color: #aaa;
+            font-size: 15px;
+            margin-bottom: 50px;
+        }
+
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+            justify-items: center;
+        }
+
+        .company-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .company-item:hover {
+            transform: scale(1.1);
+        }
+
+        .company-logo {
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border-radius: 0;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 60px;
+            font-weight: 700;
+        }
+
+        .company-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+            transition: filter 0.3s ease;
+        }
+
+
+        .company-name {
+            font-size: 15px;
+            color: #ccc;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .company-item:hover .company-name { color: #1dbf73; }
+
+        @media (max-width: 1024px) {
+            .companies-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .companies-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+            .company-logo { width: 100px; height: 100px; font-size: 40px; }
+        }
+
+        @media (max-width: 480px) {
+            .companies-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .skills-section {
+            background: #16213e;
+            padding: 60px 40px;
+            text-align: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .skills-section h2 {
+            font-size: 36px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .skills-section h2 span { color: #1dbf73; }
+
+        .skills-section > p {
+            color: #aaa;
+            font-size: 15px;
+            margin-bottom: 40px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background: #1a1a2e;
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px rgba(29,191,115,0.2);
+        }
+
+        .skill-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .skill-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .skill-description {
+            font-size: 13px;
+            color: #aaa;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .skill-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #1dbf73, #17a864);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 15px rgba(29,191,115,0.3);
+        }
+
+        .skill-test-btn {
+            width: 100%;
+            padding: 10px;
+            background: #1dbf73;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 12px;
+        }
+
+        .skill-test-btn:hover { background: #17a864; }
+
+        @media (max-width: 1024px) {
+            .skills-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .skills-grid { grid-template-columns: repeat(1, 1fr); }
+        }
+
+        footer {
+            background: #0f1624;
+            padding: 60px 40px 20px;
+            font-family: 'Segoe UI', sans-serif;
+            border-top: 1px solid rgba(29,191,115,0.1);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 16px;
+            color: #1dbf73;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section ul li a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #1dbf73;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(29,191,115,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #1dbf73;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid rgba(29,191,115,0.3);
+        }
+
+        .social-icon:hover {
+            background: #1dbf73;
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding-top: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-container {
+                grid-template-columns: repeat(1, 1fr);
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo"><img src="ChatGPT Image Jun 8, 2026, 08_03_57 PM.png" alt="Logo" style="height: 100px; width:auto; border-radius:8px;"></a>
+           
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="findtalent.html">Find Talent</a></li>
+            <li><a href="findwork.html">Find Work</a></li>
+            <li><a href="jobdetail.html">Job Details</a></li>
+            <li><a href="enterprise.html">Enterprise</a></li>
+        </ul>
+
+        <div class="nav-btns">
+            <button class="btn-login" onclick="location.href='auth.html'">Log In</button>
+            <button class="btn-signup" onclick="location.href='auth.html?tab=signup'">Sign Up</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <video autoplay muted loop playsinline>
+            <source src="Professional freelancers working on laptops, diverse people in modern coworking spaces, freelance professionals collaborating, remote workers in creative environments, individuals focused on computer screens, dynam.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay">
+            <div class="hero-left">
+                <h1>Find the perfect <span>Freelancer</span><br>for your project</h1>
+                <p>Work with talented people at the most affordable price</p>
+                <div class="hero-top-btns">
+                    <button class="hero-btn" onclick="showSection('hire')">Hire Freelancer</button>
+                    <button class="hero-btn" onclick="showSection('work')">Find Work</button>
+                </div>
+                <div id="hire-section">
+                    <div class="hero-search">
+                        <input type="text" placeholder="Search for any service...">
+                        <button>Search</button>
+                    </div>
+                </div>
+                <div id="work-section" style="display:none; max-width:600px;">
+                    <p class="work-para">Welcome to FreeLance! Whether you are a designer, developer, writer, or marketer — thousands of clients are waiting for your skills. Create your profile, showcase your work, and start getting hired today. Your next big project is just one click away!</p>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="profile-card">
+                    <div class="profile-avatar">A</div>
+                    <div class="profile-info">
+                        <div class="name">Ali Hassan</div>
+                        <div class="role">UI/UX Designer</div>
+                        <div class="earn">⭐ 4.9 &nbsp;|&nbsp; $3,200 earned</div>
+                    </div>
+                </div>
+                <div class="profile-card">
+                    <div class="profile-avatar" style="background:#e94560;">S</div>
+                    <div class="profile-info">
+                        <div class="name">Sara Khan</div>
+                        <div class="role">Full Stack Developer</div>
+                        <div class="earn">⭐ 5.0 &nbsp;|&nbsp; $7,800 earned</div>
+                    </div>
+                </div>
+                <div class="profile-card">
+                    <div class="profile-avatar" style="background:#f5a623;">R</div>
+                    <div class="profile-info">
+                        <div class="name">Raheel Ahmed</div>
+                        <div class="role">Content Writer</div>
+                        <div class="earn">⭐ 4.7 &nbsp;|&nbsp; $1,500 earned</div>
+                    </div>
+                </div>
+                <div class="stats-box">
+                    <div class="stat-item">
+                        <div class="num" data-target="12000" data-suffix="K+">0</div>
+                        <div class="label">Freelancers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="num" data-target="2" data-suffix="M+">$0</div>
+                        <div class="label">Total Earned</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="num" data-target="98" data-suffix="%">0</div>
+                        <div class="label">Success Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="counter-card">
+            <div class="counter-num" data-target="10000" data-suffix="+">0</div>
+            <div class="counter-label">Freelancers</div>
+        </div>
+        <div class="counter-card">
+            <div class="counter-num" data-target="5000" data-suffix="+">0</div>
+            <div class="counter-label">Projects Completed</div>
+        </div>
+        <div class="counter-card">
+            <div class="counter-num" data-target="1500" data-suffix="+">0</div>
+            <div class="counter-label">Companies</div>
+        </div>
+        <div class="counter-card">
+            <div class="counter-num" data-target="1" data-suffix="M+">$0</div>
+            <div class="counter-label">Total Earnings</div>
+        </div>
+    </section>
+
+    <section class="companies-section">
+        <h2>Top Companies <span>Hiring</span></h2>
+        <p>Trusted by leading companies around the world</p>
+        <div class="companies-grid">
+            <div class="company-item">
+                <div class="company-logo">
+                    <img src="Generate _Google logo with colorful letters - blue G, red o, yellow o, blue g, green l, red e in clean sans-serif font_ in a modern vector art style with a flat design aesthetic.jpg" alt="Google">
+                </div>
+                <div class="company-name">Google</div>
+            </div>
+            <div class="company-item">
+                <div class="company-logo">
+                    <img src="Generate _Microsoft logo with four colored squares in a grid - red, green, blue, yellow squares with Microsoft text in gray_ in a modern vector art style with a flat design aesthetic.jpg" alt="Microsoft">
+                </div>
+                <div class="company-name">Microsoft</div>
+            </div>
+            <div class="company-item">
+                <div class="company-logo">
+                    <img src="ChatGPT Image Jun 9, 2026, 09_43_41 PM.png" alt="Netflix">
+                </div>
+                <div class="company-name">Netflix</div>
+            </div>
+            <div class="company-item">
+                <div class="company-logo">
+                    <img src="ChatGPT Image Jun 9, 2026, 09_48_17 PM.png" alt="Amazon">
+                </div>
+                <div class="company-name">Amazon</div>
+            </div>
+            <div class="company-item">
+                <div class="company-logo">
+                    <img src="ChatGPT Image Jun 10, 2026, 11_09_01 PM.png   " alt="Meta">
+                </div>
+                <div class="company-name">Meta</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories-section">
+        <h2>Browse <span>Categories</span></h2>
+        <p>Find the right freelancer for any job</p>
+        <div class="categories-grid">
+            <div class="category-card">
+                <div class="cat-icon">💻</div>
+                <div class="cat-name">Web Development</div>
+                <div class="cat-count">1,200+ Freelancers</div>
+            </div>
+            <div class="category-card">
+                <div class="cat-icon">📱</div>
+                <div class="cat-name">Mobile Apps</div>
+                <div class="cat-count">850+ Freelancers</div>
+            </div>
+            <div class="category-card">
+                <div class="cat-icon">🎨</div>
+                <div class="cat-name">Graphic Design</div>
+                <div class="cat-count">1,500+ Freelancers</div>
+            </div>
+            <div class="category-card">
+                <div class="cat-icon">📈</div>
+                <div class="cat-name">Digital Marketing</div>
+                <div class="cat-count">900+ Freelancers</div>
+            </div>
+            <div class="category-card">
+                <div class="cat-icon">✍️</div>
+                <div class="cat-name">Content Writing</div>
+                <div class="cat-count">700+ Freelancers</div>
+            </div>
+            <div class="category-card">
+                <div class="cat-icon">🔐</div>
+                <div class="cat-name">Cyber Security</div>
+                <div class="cat-count">400+ Freelancers</div>
+            </div>
+            <div class="category-card">
+                <div class="cat-icon">🤖</div>
+                <div class="cat-name">AI &amp; Machine Learning</div>
+                <div class="cat-count">600+ Freelancers</div>
+            </div>
+            <div class="category-card">
+                <div class="cat-icon">🎬</div>
+                <div class="cat-name">Video Editing</div>
+                <div class="cat-count">550+ Freelancers</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-section">
+        <h2>Featured <span>Freelancers</span></h2>
+        <p>Top rated professionals ready to work for you</p>
+        <div class="freelancers-grid">
+            <div class="freelancer-card">
+                <div class="freelancer-avatar" style="background:#1dbf73;">A</div>
+                <div class="freelancer-name">Ali Hassan</div>
+                <div class="freelancer-skills">UI/UX Design, Figma, Adobe XD</div>
+                <div class="freelancer-rating">⭐ 4.9 (120 reviews)</div>
+                <div class="freelancer-rate">$25/hr</div>
+            </div>
+            <div class="freelancer-card">
+                <div class="freelancer-avatar" style="background:#e94560;">S</div>
+                <div class="freelancer-name">Sara Khan</div>
+                <div class="freelancer-skills">React, Node.js, MongoDB</div>
+                <div class="freelancer-rating">⭐ 5.0 (98 reviews)</div>
+                <div class="freelancer-rate">$40/hr</div>
+            </div>
+            <div class="freelancer-card">
+                <div class="freelancer-avatar" style="background:#f5a623;">R</div>
+                <div class="freelancer-name">Raheel Ahmed</div>
+                <div class="freelancer-skills">Content Writing, SEO, Blogging</div>
+                <div class="freelancer-rating">⭐ 4.7 (85 reviews)</div>
+                <div class="freelancer-rate">$15/hr</div>
+            </div>
+            <div class="freelancer-card">
+                <div class="freelancer-avatar" style="background:#8e44ad;">M</div>
+                <div class="freelancer-name">Maria Siddiqui</div>
+                <div class="freelancer-skills">Graphic Design, Illustrator, Branding</div>
+                <div class="freelancer-rating">⭐ 4.8 (110 reviews)</div>
+                <div class="freelancer-rate">$30/hr</div>
+            </div>
+            <div class="freelancer-card">
+                <div class="freelancer-avatar" style="background:#2980b9;">U</div>
+                <div class="freelancer-name">Usman Tariq</div>
+                <div class="freelancer-skills">Flutter, Dart, Firebase</div>
+                <div class="freelancer-rating">⭐ 4.6 (74 reviews)</div>
+                <div class="freelancer-rate">$35/hr</div>
+            </div>
+            <div class="freelancer-card">
+                <div class="freelancer-avatar" style="background:#c0392b;">Z</div>
+                <div class="freelancer-name">Zara Malik</div>
+                <div class="freelancer-skills">Digital Marketing, Facebook Ads</div>
+                <div class="freelancer-rating">⭐ 4.9 (92 reviews)</div>
+                <div class="freelancer-rate">$20/hr</div>
+            </div>
+            <div class="freelancer-card">
+                <div class="freelancer-avatar" style="background:#16a085;">H</div>
+                <div class="freelancer-name">Hassan Raza</div>
+                <div class="freelancer-skills">Cyber Security, Ethical Hacking</div>
+                <div class="freelancer-rating">⭐ 4.8 (60 reviews)</div>
+                <div class="freelancer-rate">$50/hr</div>
+            </div>
+            <div class="freelancer-card">
+                <div class="freelancer-avatar" style="background:#d35400;">N</div>
+                <div class="freelancer-name">Nadia Iqbal</div>
+                <div class="freelancer-skills">Video Editing, Premiere Pro, After Effects</div>
+                <div class="freelancer-rating">⭐ 4.7 (88 reviews)</div>
+                <div class="freelancer-rate">$22/hr</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills-section">
+        <h2>Freelancer Skill <span>Tests</span></h2>
+        <p>Get certified and earn badges by passing our skill tests</p>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon">🌐</div>
+                <div class="skill-name">HTML Test</div>
+                <div class="skill-description">Test your HTML fundamentals and semantic coding skills</div>
+                <div class="skill-badge">✓ Passed - Badge Earned</div>
+                <button class="skill-test-btn">Take Test</button>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🎨</div>
+                <div class="skill-name">CSS Test</div>
+                <div class="skill-description">Prove your expertise in styling and responsive design</div>
+                <div class="skill-badge">✓ Passed - Badge Earned</div>
+                <button class="skill-test-btn">Take Test</button>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">⚙️</div>
+                <div class="skill-name">JavaScript Test</div>
+                <div class="skill-description">Demonstrate your JavaScript and DOM manipulation skills</div>
+                <div class="skill-badge">✓ Passed - Badge Earned</div>
+                <button class="skill-test-btn">Take Test</button>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🔧</div>
+                <div class="skill-name">PHP Test</div>
+                <div class="skill-description">Validate your PHP backend development capabilities</div>
+                <div class="skill-badge">✓ Passed - Badge Earned</div>
+                <button class="skill-test-btn">Take Test</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-section">
+        <h2>How <span>Freela</span> Works</h2>
+        <p>Simple steps to get started</p>
+        <div class="how-tabs">
+            <button class="how-tab active" onclick="switchTab('clients', this)">For Clients</button>
+            <button class="how-tab" onclick="switchTab('freelancers', this)">For Freelancers</button>
+        </div>
+        <div class="how-steps active" id="tab-clients">
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <div class="step-icon">📝</div>
+                <div class="step-title">Post a Job</div>
+                <div class="step-desc">Describe your project, set your budget and post it for free.</div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <div class="step-icon">📩</div>
+                <div class="step-title">Receive Proposals</div>
+                <div class="step-desc">Get proposals from talented freelancers within minutes.</div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <div class="step-icon">🤝</div>
+                <div class="step-title">Hire Freelancer</div>
+                <div class="step-desc">Review profiles, ratings and hire the best match for your project.</div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">4</div>
+                <div class="step-icon">✅</div>
+                <div class="step-title">Get Work Done</div>
+                <div class="step-desc">Collaborate, review and approve. Pay only when satisfied.</div>
+            </div>
+        </div>
+        <div class="how-steps" id="tab-freelancers">
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <div class="step-icon">👤</div>
+                <div class="step-title">Create Profile</div>
+                <div class="step-desc">Showcase your skills, portfolio and set your hourly rate.</div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <div class="step-icon">🔍</div>
+                <div class="step-title">Find Projects</div>
+                <div class="step-desc">Browse hundreds of jobs matching your skills and interests.</div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <div class="step-icon">📨</div>
+                <div class="step-title">Submit Proposal</div>
+                <div class="step-desc">Send a compelling proposal and stand out from the crowd.</div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">4</div>
+                <div class="step-icon">💸</div>
+                <div class="step-title">Get Paid</div>
+                <div class="step-desc">Complete the work and receive secure payments on time.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="jobs-section">
+        <h2>Featured <span>Jobs</span></h2>
+        <p>Browse the latest projects and start applying today</p>
+        <div class="jobs-grid">
+            <div class="job-card">
+                <div class="job-title">Full Stack Web Developer Needed</div>
+                <div class="job-budget">💰 $300 - $800</div>
+                <div class="job-skills">
+                    <span class="job-skill-tag">React</span>
+                    <span class="job-skill-tag">Node.js</span>
+                    <span class="job-skill-tag">MongoDB</span>
+                </div>
+                <div class="job-client-rating">⭐ Client Rating: 4.8</div>
+                <button class="job-apply-btn">Apply Now</button>
+            </div>
+            <div class="job-card">
+                <div class="job-title">Logo & Brand Identity Design</div>
+                <div class="job-budget">💰 $100 - $250</div>
+                <div class="job-skills">
+                    <span class="job-skill-tag">Illustrator</span>
+                    <span class="job-skill-tag">Photoshop</span>
+                    <span class="job-skill-tag">Branding</span>
+                </div>
+                <div class="job-client-rating">⭐ Client Rating: 4.9</div>
+                <button class="job-apply-btn">Apply Now</button>
+            </div>
+            <div class="job-card">
+                <div class="job-title">Mobile App for E-Commerce Store</div>
+                <div class="job-budget">💰 $500 - $1,200</div>
+                <div class="job-skills">
+                    <span class="job-skill-tag">Flutter</span>
+                    <span class="job-skill-tag">Firebase</span>
+                    <span class="job-skill-tag">Dart</span>
+                </div>
+                <div class="job-client-rating">⭐ Client Rating: 4.7</div>
+                <button class="job-apply-btn">Apply Now</button>
+            </div>
+            <div class="job-card">
+                <div class="job-title">SEO & Content Writing for Blog</div>
+                <div class="job-budget">💰 $50 - $150</div>
+                <div class="job-skills">
+                    <span class="job-skill-tag">SEO</span>
+                    <span class="job-skill-tag">Content Writing</span>
+                    <span class="job-skill-tag">WordPress</span>
+                </div>
+                <div class="job-client-rating">⭐ Client Rating: 4.6</div>
+                <button class="job-apply-btn">Apply Now</button>
+            </div>
+            <div class="job-card">
+                <div class="job-title">Facebook & Google Ads Campaign</div>
+                <div class="job-budget">💰 $200 - $500</div>
+                <div class="job-skills">
+                    <span class="job-skill-tag">Facebook Ads</span>
+                    <span class="job-skill-tag">Google Ads</span>
+                    <span class="job-skill-tag">Analytics</span>
+                </div>
+                <div class="job-client-rating">⭐ Client Rating: 4.9</div>
+                <button class="job-apply-btn">Apply Now</button>
+            </div>
+            <div class="job-card">
+                <div class="job-title">Promotional Video Editing</div>
+                <div class="job-budget">💰 $100 - $300</div>
+                <div class="job-skills">
+                    <span class="job-skill-tag">Premiere Pro</span>
+                    <span class="job-skill-tag">After Effects</span>
+                    <span class="job-skill-tag">Motion Graphics</span>
+                </div>
+                <div class="job-client-rating">⭐ Client Rating: 4.8</div>
+                <button class="job-apply-btn">Apply Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">🔒</div>
+        <div>
+            <div class="toast-msg">Please login first to apply!</div>
+            <div class="toast-sub">Create a free account or log in to continue.</div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About</h3>
+                <ul>
+                    <li><a href="#">About FreeLa</a></li>
+                    <li><a href="#">Our Team</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Report Issue</a></li>
+                    <li><a href="#">Feedback</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookies Policy</a></li>
+                    <li><a href="#">GDPR Compliance</a></li>
+                    <li><a href="#">Disclaimers</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#" class="social-icon" title="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.522-4.478-10-10-10S2 6.478 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987H7.898V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
+                    <a href="#" class="social-icon" title="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                    <a href="#" class="social-icon" title="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                    <a href="#" class="social-icon" title="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+                    <a href="#" class="social-icon" title="YouTube"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 FreeLa. All rights reserved. | Designed with ❤ for freelancers and clients worldwide.</p>
+        </div>
+    </footer>
+</body>
+<script>
+    function switchTab(tab, el) {
+        document.querySelectorAll('.how-steps').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.how-tab').forEach(t => t.classList.remove('active'));
+        document.getElementById('tab-' + tab).classList.add('active');
+        el.classList.add('active');
+    }
+
+    function showSection(type) {
+        document.getElementById('hire-section').style.display = type === 'hire' ? 'block' : 'none';
+        document.getElementById('work-section').style.display = type === 'work' ? 'block' : 'none';
+    }
+
+    function showToast() {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+    document.querySelectorAll('.job-apply-btn').forEach(btn => {
+        btn.addEventListener('click', showToast);
+    });
+
+    function animateCounters() {
+        document.querySelectorAll('.counter-num, .stat-item .num').forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            const suffix = counter.getAttribute('data-suffix');
+            const isM = suffix && suffix.includes('M');
+            const isK = suffix && suffix.includes('K');
+            const isPercent = suffix && suffix.includes('%');
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) { current = target; clearInterval(timer); }
+                if (isM) counter.textContent = '$' + Math.floor(current) + 'M+';
+                else if (isK) counter.textContent = Math.floor(current / 1000) + 'K+';
+                else if (isPercent) counter.textContent = Math.floor(current) + '%';
+                else counter.textContent = Math.floor(current).toLocaleString() + '+';
+            }, 16);
+        });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) { animateCounters(); observer.disconnect(); }
+    }, { threshold: 0.3 });
+
+    observer.observe(document.querySelector('.stats-section'));
+
+    window.addEventListener('load', () => {
+        document.querySelectorAll('.stat-item .num').forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            const suffix = counter.getAttribute('data-suffix');
+            const isM = suffix && suffix.includes('M');
+            const isK = suffix && suffix.includes('K');
+            const isPercent = suffix && suffix.includes('%');
+            const step = target / (2000 / 16);
+            let current = 0;
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) { current = target; clearInterval(timer); }
+                if (isM) counter.textContent = '$' + Math.floor(current) + 'M+';
+                else if (isK) counter.textContent = Math.floor(current / 1000) + 'K+';
+                else if (isPercent) counter.textContent = Math.floor(current) + '%';
+            }, 16);
+        });
+    });
+</script>
+</html>

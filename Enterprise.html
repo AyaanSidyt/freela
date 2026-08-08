@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise - FreeLa</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #16213e; color: #ccc; }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1px 40px;
+            background-color: #1a1a2e;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #e94560;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        .logo:hover { color: #1dbf73; }
+        .nav-links { list-style: none; display: flex; gap: 30px; }
+        .nav-links a {
+            text-decoration: none;
+            color: #ccc;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: #1dbf73; }
+        .nav-btns { display: flex; gap: 12px; }
+        .btn-login {
+            padding: 8px 20px;
+            border: 2px solid #1dbf73;
+            background: transparent;
+            color: #1dbf73;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .btn-login:hover { background: #1dbf73; color: #fff; }
+        .btn-signup {
+            padding: 8px 20px;
+            background: #1dbf73;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        .btn-signup:hover { background: #17a864; }
+
+        /* Hero */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 40px;
+            gap: 60px;
+        }
+        .hero-left { flex: 1; max-width: 560px; }
+        .hero-left h1 { font-size: 48px; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 20px; }
+        .hero-left h1 span { color: #1dbf73; }
+        .hero-left p { font-size: 18px; color: #aaa; margin-bottom: 36px; line-height: 1.6; }
+        .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn-primary {
+            padding: 14px 32px;
+            background: #1dbf73;
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-primary:hover { background: #17a864; }
+        .btn-outline {
+            padding: 14px 32px;
+            border: 2px solid #1dbf73;
+            background: transparent;
+            color: #1dbf73;
+            border-radius: 30px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-outline:hover { background: #1dbf73; color: #fff; }
+
+        /* Dashboard Mockup */
+        .hero-right { flex: 1; display: flex; justify-content: center; }
+        .dashboard-mockup {
+            background: #1a1a2e;
+            border: 1px solid #2a2a4a;
+            border-radius: 16px;
+            padding: 28px;
+            width: 100%;
+            max-width: 460px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+        .mockup-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+        .mockup-dot { width: 12px; height: 12px; border-radius: 50%; }
+        .mockup-title { color: #fff; font-weight: 600; font-size: 14px; margin-left: auto; }
+        .mockup-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #16213e;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        .mockup-avatar {
+            width: 38px; height: 38px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px; font-weight: 700; color: #fff;
+        }
+        .mockup-info { flex: 1; }
+        .mockup-name { color: #fff; font-size: 13px; font-weight: 600; }
+        .mockup-role { color: #888; font-size: 11px; }
+        .mockup-badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+        .badge-green { background: rgba(29,191,115,0.15); color: #1dbf73; }
+        .badge-blue { background: rgba(100,149,237,0.15); color: #6495ed; }
+        .badge-orange { background: rgba(255,165,0,0.15); color: #ffa500; }
+        .mockup-stats { display: flex; gap: 10px; margin-top: 16px; }
+        .mockup-stat { flex: 1; background: #16213e; border-radius: 10px; padding: 12px; text-align: center; }
+        .mockup-stat-num { color: #1dbf73; font-size: 20px; font-weight: 700; }
+        .mockup-stat-label { color: #888; font-size: 11px; margin-top: 2px; }
+
+        /* Benefits */
+        .benefits { padding: 60px 40px; }
+        .section-title { text-align: center; font-size: 32px; font-weight: 700; color: #fff; margin-bottom: 40px; }
+        .section-title span { color: #1dbf73; }
+        .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .benefit-card {
+            background: #1a1a2e;
+            border: 1px solid #2a2a4a;
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .benefit-card:hover { transform: translateY(-6px); border-color: #1dbf73; }
+        .benefit-icon { font-size: 40px; margin-bottom: 16px; }
+        .benefit-card h3 { color: #fff; font-size: 18px; margin-bottom: 10px; }
+        .benefit-card p { color: #aaa; font-size: 14px; line-height: 1.6; }
+
+        /* How It Works */
+        .how-it-works { padding: 60px 40px; background: #1a1a2e; }
+        .steps { display: flex; align-items: center; justify-content: center; gap: 0; flex-wrap: wrap; }
+        .step { text-align: center; flex: 1; min-width: 160px; }
+        .step-num {
+            width: 56px; height: 56px; border-radius: 50%;
+            background: #1dbf73; color: #fff;
+            font-size: 20px; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 14px;
+        }
+        .step h3 { color: #fff; font-size: 15px; font-weight: 600; }
+        .step-arrow { font-size: 28px; color: #1dbf73; padding: 0 8px; }
+
+        /* Features */
+        .features { padding: 60px 40px; }
+        .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 900px; margin: 0 auto; }
+        .feature-item {
+            display: flex; align-items: center; gap: 12px;
+            background: #1a1a2e; border: 1px solid #2a2a4a;
+            border-radius: 12px; padding: 18px 20px;
+            transition: border-color 0.3s;
+        }
+        .feature-item:hover { border-color: #1dbf73; }
+        .feature-check { color: #1dbf73; font-size: 20px; }
+        .feature-item span { color: #ddd; font-size: 14px; font-weight: 500; }
+
+        /* Stats */
+        .stats { padding: 60px 40px; background: #1a1a2e; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .stat-card {
+            text-align: center; padding: 32px 20px;
+            background: #16213e; border-radius: 16px;
+            border: 1px solid #2a2a4a;
+        }
+        .stat-num { font-size: 40px; font-weight: 800; color: #1dbf73; }
+        .stat-label { color: #aaa; font-size: 14px; margin-top: 6px; }
+
+        /* CTA */
+        .cta { padding: 80px 40px; text-align: center; }
+        .cta h2 { font-size: 40px; font-weight: 800; color: #fff; margin-bottom: 16px; }
+        .cta p { color: #aaa; font-size: 16px; margin-bottom: 36px; }
+        .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+        /* Trusted Companies */
+        .trusted { padding: 60px 40px; background: #1a1a2e; text-align: center; }
+        .companies-grid { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 40px; }
+        .company-item { display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; transition: transform 0.3s; }
+        .company-item:hover { transform: scale(1.1); }
+        .company-logo { width: 100px; height: 100px; display: flex; align-items: center; justify-content: center; font-size: 48px; }
+        .company-logo img { width: 100%; height: 100%; object-fit: contain; filter: brightness(0) invert(1); transition: filter 0.3s; }
+        .company-item:hover .company-logo img { filter: brightness(0) invert(1) sepia(1) saturate(3) hue-rotate(100deg); }
+        .company-name { font-size: 14px; color: #aaa; font-weight: 600; }
+        .company-item:hover .company-name { color: #1dbf73; }
+
+        /* Testimonials */
+        .testimonials { padding: 60px 40px; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .testimonial-card {
+            background: #1a1a2e; border: 1px solid #2a2a4a;
+            border-radius: 16px; padding: 28px 24px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .testimonial-card:hover { transform: translateY(-6px); border-color: #1dbf73; }
+        .testimonial-stars { color: #f5a623; font-size: 16px; margin-bottom: 14px; }
+        .testimonial-text { color: #ccc; font-size: 14px; line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+        .testimonial-author { display: flex; align-items: center; gap: 12px; }
+        .testimonial-avatar {
+            width: 44px; height: 44px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; font-weight: 700; color: #fff;
+        }
+        .testimonial-name { color: #fff; font-size: 14px; font-weight: 600; }
+        .testimonial-role { color: #888; font-size: 12px; }
+
+        /* Pricing */
+        .pricing { padding: 60px 40px; background: #1a1a2e; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1000px; margin: 0 auto; }
+        .pricing-card {
+            background: #16213e; border: 1px solid #2a2a4a;
+            border-radius: 20px; padding: 36px 28px; text-align: center;
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
+        }
+        .pricing-card:hover { transform: translateY(-8px); border-color: #1dbf73; }
+        .pricing-card.popular { border-color: #1dbf73; }
+        .popular-badge {
+            position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+            background: #1dbf73; color: #fff; font-size: 12px; font-weight: 700;
+            padding: 4px 18px; border-radius: 20px;
+        }
+        .pricing-tier { color: #1dbf73; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+        .pricing-price { font-size: 44px; font-weight: 800; color: #fff; }
+        .pricing-price span { font-size: 16px; color: #aaa; font-weight: 400; }
+        .pricing-desc { color: #888; font-size: 13px; margin: 10px 0 24px; }
+        .pricing-features { list-style: none; text-align: left; margin-bottom: 28px; }
+        .pricing-features li { color: #ccc; font-size: 14px; padding: 8px 0; border-bottom: 1px solid #2a2a4a; display: flex; gap: 10px; }
+        .pricing-features li::before { content: '✔'; color: #1dbf73; flex-shrink: 0; }
+        .pricing-btn {
+            width: 100%; padding: 12px; border-radius: 25px; font-size: 15px; cursor: pointer;
+            border: 2px solid #1dbf73; background: transparent; color: #1dbf73; transition: all 0.3s;
+        }
+        .pricing-btn:hover, .pricing-card.popular .pricing-btn { background: #1dbf73; color: #fff; }
+
+        /* Contact Form */
+        .contact { padding: 60px 40px; }
+        .contact-inner {
+            max-width: 700px; margin: 0 auto;
+            background: #1a1a2e; border: 1px solid #2a2a4a;
+            border-radius: 20px; padding: 48px 40px;
+        }
+        .contact-inner p { color: #aaa; font-size: 15px; text-align: center; margin-bottom: 32px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+        .form-group label { color: #ccc; font-size: 13px; font-weight: 600; }
+        .form-group input, .form-group select, .form-group textarea {
+            background: #16213e; border: 1px solid #2a2a4a; border-radius: 10px;
+            padding: 12px 16px; color: #fff; font-size: 14px; outline: none;
+            transition: border-color 0.3s; font-family: 'Segoe UI', sans-serif;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #1dbf73; }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-group select option { background: #16213e; }
+        .form-submit { width: 100%; padding: 14px; background: #1dbf73; color: #fff; border: none; border-radius: 30px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.3s; }
+        .form-submit:hover { background: #17a864; }
+
+        /* Footer */
+        footer {
+            background: #0f1624; padding: 60px 40px 20px;
+            border-top: 1px solid rgba(29,191,115,0.1);
+        }
+        .footer-container {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 40px; margin-bottom: 40px;
+        }
+        .footer-section h3 { font-size: 16px; color: #1dbf73; font-weight: 600; margin-bottom: 16px; }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li { margin-bottom: 12px; }
+        .footer-section ul li a { color: #aaa; text-decoration: none; font-size: 14px; transition: color 0.3s; }
+        .footer-section ul li a:hover { color: #1dbf73; }
+        .social-links { display: flex; gap: 16px; }
+        .social-icon {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: rgba(29,191,115,0.15); display: flex; align-items: center;
+            justify-content: center; font-size: 18px; color: #1dbf73;
+            text-decoration: none; transition: all 0.3s; border: 1px solid rgba(29,191,115,0.3);
+        }
+        .social-icon:hover { background: #1dbf73; color: #fff; transform: translateY(-3px); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 20px; text-align: center; color: #666; font-size: 13px; }
+
+        /* Scroll Animations */
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 900px) {
+            .hero { flex-direction: column; padding: 50px 20px; }
+            .benefits-grid, .features-grid, .stats-grid { grid-template-columns: 1fr 1fr; }
+            .steps { flex-direction: column; }
+            .step-arrow { transform: rotate(90deg); }
+            .testimonials-grid, .pricing-grid { grid-template-columns: 1fr; }
+            .footer-container { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .hero-left h1 { font-size: 32px; }
+            .benefits-grid, .features-grid, .stats-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .contact-inner { padding: 28px 20px; }
+            .footer-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">
+            <img src="ChatGPT Image Jun 8, 2026, 08_03_57 PM.png" alt="Logo" style="height:100px;width:auto;border-radius:8px;">
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="findtalent.html">Find Talent</a></li>
+            <li><a href="findwork.html">Find Work</a></li>
+            <li><a href="jobdetail.html">Job Details</a></li>
+            <li><a href="enterprise.html" class="active">Enterprise</a></li>
+        </ul>
+        <div class="nav-btns">
+            <button class="btn-login" onclick="location.href='auth.html'">Log In</button>
+            <button class="btn-signup" onclick="location.href='auth.html?tab=signup'">Sign Up</button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-left">
+            <h1>Enterprise Hiring <span>Made Simple</span></h1>
+            <p>Build your team with pre-vetted professionals in development, design, marketing, and more.</p>
+            <div class="hero-btns">
+                <button class="btn-primary">Contact Sales</button>
+                <button class="btn-outline" onclick="location.href='bookdemo.html'">Book Demo</button>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="dashboard-mockup">
+                <div class="mockup-header">
+                    <div class="mockup-dot" style="background:#e94560"></div>
+                    <div class="mockup-dot" style="background:#ffa500"></div>
+                    <div class="mockup-dot" style="background:#1dbf73"></div>
+                    <span class="mockup-title">Team Dashboard</span>
+                </div>
+                <div class="mockup-row">
+                    <div class="mockup-avatar" style="background:#1dbf73">A</div>
+                    <div class="mockup-info">
+                        <div class="mockup-name">Ali Hassan</div>
+                        <div class="mockup-role">Full Stack Developer</div>
+                    </div>
+                    <span class="mockup-badge badge-green">Active</span>
+                </div>
+                <div class="mockup-row">
+                    <div class="mockup-avatar" style="background:#6495ed">S</div>
+                    <div class="mockup-info">
+                        <div class="mockup-name">Sara Khan</div>
+                        <div class="mockup-role">UI/UX Designer</div>
+                    </div>
+                    <span class="mockup-badge badge-blue">In Review</span>
+                </div>
+                <div class="mockup-row">
+                    <div class="mockup-avatar" style="background:#ffa500">R</div>
+                    <div class="mockup-info">
+                        <div class="mockup-name">Raza Ahmed</div>
+                        <div class="mockup-role">Digital Marketer</div>
+                    </div>
+                    <span class="mockup-badge badge-orange">Pending</span>
+                </div>
+                <div class="mockup-stats">
+                    <div class="mockup-stat">
+                        <div class="mockup-stat-num">12</div>
+                        <div class="mockup-stat-label">Team Members</div>
+                    </div>
+                    <div class="mockup-stat">
+                        <div class="mockup-stat-num">98%</div>
+                        <div class="mockup-stat-label">Success Rate</div>
+                    </div>
+                    <div class="mockup-stat">
+                        <div class="mockup-stat-num">48h</div>
+                        <div class="mockup-stat-label">Avg. Hire Time</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits fade-in">
+        <h2 class="section-title">Why Choose <span>FreeLa Enterprise</span></h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🚀</div>
+                <h3>Faster Hiring</h3>
+                <p>Hire talent within days instead of months.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <h3>Lower Costs</h3>
+                <p>No recruitment agency fees.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">📈</div>
+                <h3>Scale Instantly</h3>
+                <p>Hire 1 freelancer or a full team — your call.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works fade-in">
+        <h2 class="section-title">How It <span>Works</span></h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <h3>Tell Us Your Needs</h3>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <h3>Get Matched with Talent</h3>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <h3>Interview Candidates</h3>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <h3>Start Working</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enterprise Features -->
+    <section class="features fade-in">
+        <h2 class="section-title">Enterprise <span>Features</span></h2>
+        <div class="features-grid">
+            <div class="feature-item"><span class="feature-check">✔</span><span>Dedicated Account Manager</span></div>
+            <div class="feature-item"><span class="feature-check">✔</span><span>Verified Talent Pool</span></div>
+            <div class="feature-item"><span class="feature-check">✔</span><span>NDA Support</span></div>
+            <div class="feature-item"><span class="feature-check">✔</span><span>Team Management Dashboard</span></div>
+            <div class="feature-item"><span class="feature-check">✔</span><span>Secure Payments</span></div>
+            <div class="feature-item"><span class="feature-check">✔</span><span>Priority Support</span></div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats fade-in">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-num">10K+</div>
+                <div class="stat-label">Freelancers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">500+</div>
+                <div class="stat-label">Companies</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">98%</div>
+                <div class="stat-label">Success Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">48h</div>
+                <div class="stat-label">Hiring Time</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted Companies -->
+    <section class="trusted fade-in">
+        <h2 class="section-title">Trusted by <span>Leading Companies</span></h2>
+        <p style="color:#aaa;font-size:15px;">500+ enterprises already hiring smarter with FreeLa</p>
+        <div class="companies-grid">
+            <div class="company-item"><div class="company-logo"><img src="Generate _Google logo with colorful letters - blue G, red o, yellow o, blue g, green l, red e in clean sans-serif font_ in a modern vector art style with a flat design aesthetic.jpg" alt="Google"></div><div class="company-name">Google</div></div>
+            <div class="company-item"><div class="company-logo"><img src="Generate _Microsoft logo with four colored squares in a grid - red, green, blue, yellow squares with Microsoft text in gray_ in a modern vector art style with a flat design aesthetic.jpg" alt="Microsoft"></div><div class="company-name">Microsoft</div></div>
+            <div class="company-item"><div class="company-logo"><img src="ChatGPT Image Jun 9, 2026, 09_43_41 PM.png" alt="Netflix"></div><div class="company-name">Netflix</div></div>
+            <div class="company-item"><div class="company-logo"><img src="ChatGPT Image Jun 9, 2026, 09_48_17 PM.png" alt="Amazon"></div><div class="company-name">Amazon</div></div>
+            <div class="company-item"><div class="company-logo"><img src="ChatGPT Image Jun 10, 2026, 11_09_01 PM.png" alt="Meta"></div><div class="company-name">Meta</div></div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials fade-in">
+        <h2 class="section-title">What Our <span>Clients Say</span></h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"FreeLa Enterprise transformed our hiring process. We built a full dev team in under a week — quality talent, zero hassle."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar" style="background:#1dbf73">J</div>
+                    <div><div class="testimonial-name">James Carter</div><div class="testimonial-role">CTO, TechNova Inc.</div></div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"The dedicated account manager made everything seamless. Our campaigns went live 3x faster than before."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar" style="background:#e94560">S</div>
+                    <div><div class="testimonial-name">Sofia Reyes</div><div class="testimonial-role">Marketing Director, BrandPulse</div></div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★☆</div>
+                <p class="testimonial-text">"Incredible talent pool. We scaled our design team from 2 to 10 in a month. The NDA support gave us full confidence."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar" style="background:#6495ed">A</div>
+                    <div><div class="testimonial-name">Ahmed Al-Farsi</div><div class="testimonial-role">CEO, PixelForge</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Plans -->
+    <section class="pricing fade-in">
+        <h2 class="section-title">Enterprise <span>Pricing Plans</span></h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="pricing-tier">Starter</div>
+                <div class="pricing-price">$299<span>/mo</span></div>
+                <div class="pricing-desc">For small teams getting started</div>
+                <ul class="pricing-features">
+                    <li>Up to 5 Hires/month</li>
+                    <li>Basic Talent Matching</li>
+                    <li>Email Support</li>
+                    <li>Secure Payments</li>
+                    <li>Team Dashboard</li>
+                </ul>
+                <button class="pricing-btn">Get Started</button>
+            </div>
+            <div class="pricing-card popular">
+                <div class="popular-badge">Most Popular</div>
+                <div class="pricing-tier">Growth</div>
+                <div class="pricing-price">$799<span>/mo</span></div>
+                <div class="pricing-desc">For scaling teams with bigger needs</div>
+                <ul class="pricing-features">
+                    <li>Up to 20 Hires/month</li>
+                    <li>Priority Talent Matching</li>
+                    <li>Dedicated Account Manager</li>
+                    <li>NDA Support</li>
+                    <li>Advanced Dashboard</li>
+                    <li>Priority Support</li>
+                </ul>
+                <button class="pricing-btn">Get Started</button>
+            </div>
+            <div class="pricing-card">
+                <div class="pricing-tier">Enterprise</div>
+                <div class="pricing-price">Custom<span></span></div>
+                <div class="pricing-desc">For large organizations at scale</div>
+                <ul class="pricing-features">
+                    <li>Unlimited Hires</li>
+                    <li>Custom Talent Vetting</li>
+                    <li>Dedicated Team</li>
+                    <li>Full NDA & Legal Support</li>
+                    <li>Custom Integrations</li>
+                    <li>24/7 Priority Support</li>
+                </ul>
+                <button class="pricing-btn">Contact Sales</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta fade-in">
+        <h2>Ready to build your team?</h2>
+        <p>Join 500+ companies already hiring smarter with FreeLa Enterprise.</p>
+        <div class="cta-btns">
+            <button class="btn-primary">Contact Sales</button>
+            <button class="btn-outline" onclick="location.href='findtalent.html'">Start Hiring</button>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="contact fade-in">
+        <h2 class="section-title">Contact <span>Sales</span></h2>
+        <div class="contact-inner">
+            <p>Tell us about your hiring needs and our team will get back to you within 24 hours.</p>
+            <div class="form-row">
+                <div class="form-group"><label>Full Name</label><input type="text" placeholder="John Carter"></div>
+                <div class="form-group"><label>Work Email</label><input type="email" placeholder="john@company.com"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Company Name</label><input type="text" placeholder="TechNova Inc."></div>
+                <div class="form-group"><label>Team Size</label>
+                    <select>
+                        <option>1–10 employees</option>
+                        <option>11–50 employees</option>
+                        <option>51–200 employees</option>
+                        <option>200+ employees</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group"><label>What are you looking for?</label>
+                <textarea placeholder="Describe your hiring needs, required skills, timeline..."></textarea>
+            </div>
+            <button class="form-submit" onclick="handleContactSubmit()">Contact Sales →</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About</h3>
+                <ul>
+                    <li><a href="#">About FreeLa</a></li>
+                    <li><a href="#">Our Team</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Report Issue</a></li>
+                    <li><a href="#">Feedback</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookies Policy</a></li>
+                    <li><a href="#">GDPR Compliance</a></li>
+                    <li><a href="#">Disclaimers</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#" class="social-icon" title="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.522-4.478-10-10-10S2 6.478 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987H7.898V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
+                    <a href="#" class="social-icon" title="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                    <a href="#" class="social-icon" title="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                    <a href="#" class="social-icon" title="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+                    <a href="#" class="social-icon" title="YouTube"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 FreeLa. All rights reserved. | Designed with ❤ for freelancers and clients worldwide.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll fade-in animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Contact form submit
+        function handleContactSubmit() {
+            alert('Thank you! Our sales team will contact you within 24 hours.');
+        }
+    </script>
+
+</body>
+</html>
